@@ -67,7 +67,9 @@ test('storage failure keeps the review form available for retry', async ({ page 
 test('keyboard validation focuses the first invalid field on a small screen', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Добавить изделие' }).press('Enter');
+  const add = page.getByRole('button', { name: 'Добавить изделие' });
+  await expect(add).toBeEnabled();
+  await add.press('Enter');
   await page.getByRole('button', { name: 'Создать' }).click();
   await expect(page.getByLabel('Название')).toBeFocused();
   await page.keyboard.press('Escape');
