@@ -47,8 +47,9 @@ async function requestEmpty(resource: string, options: RequestInit): Promise<voi
   if (response.status !== 204) throw new Error(invalidResponse);
 }
 
-function productBody(method: 'POST' | 'PUT', product: ProductInput, requestId?: string): RequestInit {
+function productBody(method: 'POST' | 'PUT', product: ProductInput, requestId?: string, version?: number): RequestInit {
   const headers = new Headers({ 'Content-Type': 'application/json' });
+  if (version !== undefined) headers.set('If-Match', '"' + version + '"');
   if (requestId !== undefined) headers.set('Idempotency-Key', requestId);
   return {
     method,
@@ -81,11 +82,14 @@ export const catalogApi = {
   create(product: ProductInput, requestId: string) {
     return requestJson('products', isProduct, productBody('POST', product, requestId));
   },
-  update(id: string, product: ProductInput) {
-    return requestProduct(id, productBody('PUT', product));
+  update(id: string, product: ProductInput, version = 1) {
+    return requestProduct(id, productBody('PUT', product, undefined, version));
   },
-  remove(id: string) {
-    return requestEmpty(`products/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  remove(id: string, version = 1) {
+    return requestEmpty(`products/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: { 'If-Match': '"' + version + '"' },
+    });
   },
   recover() {
     return requestEmpty('recover', { method: 'POST' });

@@ -115,6 +115,12 @@ export function createReviewsView(root) {
         }
     }
 
+    function setBusy(busy) {
+        for (const control of form.elements) control.disabled = busy;
+        for (const button of list.querySelectorAll('button')) button.disabled = busy;
+        form.setAttribute('aria-busy', String(busy));
+    }
+
     function resetForm() {
         form.reset();
         showFieldErrors({});
@@ -193,6 +199,7 @@ export function createReviewsView(root) {
     return {
         renderReviews,
         showFieldErrors,
+        setBusy,
         resetForm,
         getVisibleIndex,
         focusReviewAt,

@@ -38,7 +38,9 @@ function isCreationDate(value: unknown): value is string {
 
 export function isStoredProduct(value: unknown): value is StoredProduct {
   return isProductInput(value) && 'id' in value && isText(value.id) &&
-    'createdAt' in value && isCreationDate(value.createdAt);
+    'createdAt' in value && isCreationDate(value.createdAt) &&
+    (!('version' in value) ||
+      (typeof value.version === 'number' && Number.isSafeInteger(value.version) && value.version > 0));
 }
 
 function isCategory(value: unknown): value is Category {

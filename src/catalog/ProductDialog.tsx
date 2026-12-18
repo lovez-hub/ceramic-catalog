@@ -23,7 +23,7 @@ type ProductDialogProps = {
   onCancel: () => void;
   onEdit?: (product: Product) => void;
   onConfirmDelete: (product: Product) => void;
-  onSave: (product: ProductInput, id?: string) => Promise<void>;
+  onSave: (product: ProductInput, original?: Product) => Promise<void>;
   onDelete: (product: Product) => Promise<void>;
 };
 
@@ -182,7 +182,7 @@ function ProductForm({ product, options, busy, onCancel, onSave }: {
   options: CatalogOptions;
   busy: boolean;
   onCancel: () => void;
-  onSave: (product: ProductInput, id?: string) => Promise<void>;
+  onSave: (product: ProductInput, original?: Product) => Promise<void>;
 }) {
   const [draft, setDraft] = useState(() => initialDraft(product));
   const [errors, setErrors] = useState<ProductErrors>({});
@@ -204,7 +204,10 @@ function ProductForm({ product, options, busy, onCancel, onSave }: {
     const nextErrors = validateProduct(input);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) {
-      void onSave(input, product?.id);
+      void onSave(input, product);
+    } else {
+      const form = event.currentTarget;
+      requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
     }
   }
 

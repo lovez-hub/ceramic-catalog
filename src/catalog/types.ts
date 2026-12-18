@@ -24,6 +24,7 @@ export type ProductInput = {
 export type StoredProduct = ProductInput & {
   id: string;
   createdAt: string;
+  version?: number;
 };
 
 export type Product = StoredProduct & {

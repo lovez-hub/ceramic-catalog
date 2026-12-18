@@ -9,38 +9,52 @@ import {
     removeReview,
     validateReviewInput,
 } from './model.js';
-import {loadReviews, saveReviews} from './storage.js';
+import {loadReviews, STORAGE_KEY, updateReviews} from './storage.js';
 import {createReviewsView} from './view.js';
 
 export function initReviews(root) {
     const view = createReviewsView(root);
-    const loaded = loadReviews();
-
-    let reviews = loaded.reviews;
+    let reviews = [];
     let filter = DEFAULT_FILTER;
+    let saving = false;
 
-    if (loaded.error) {
-        view.showAlert(`${loaded.error} You can keep adding reviews.`);
+    function load() {
+        const loaded = loadReviews();
+        reviews = loaded.reviews;
+        if (loaded.error) {
+            view.showAlert(loaded.error);
+        } else {
+            view.hideAlert();
+        }
+        render();
     }
 
     function render() {
         view.renderReviews(filterReviews(reviews, filter), reviews.length);
     }
 
-    function commit(nextReviews) {
-        reviews = nextReviews;
-        const result = saveReviews(reviews);
-
-        if (result.ok) {
+    async function commit(update) {
+        if (saving) return false;
+        saving = true;
+        view.setBusy(true);
+        view.clearStatus();
+        try {
+            const result = await updateReviews(update);
+            if (!result.ok) {
+                view.showAlert(result.error);
+                return false;
+            }
+            reviews = result.reviews;
             view.hideAlert();
-        } else {
-            view.showAlert(result.error);
+            render();
+            return true;
+        } finally {
+            saving = false;
+            view.setBusy(false);
         }
-
-        render();
     }
 
-    function handleSubmit(input, nativeErrors) {
+    async function handleSubmit(input, nativeErrors) {
         const {isValid, errors, value} = validateReviewInput(input);
         const allErrors = {...nativeErrors, ...errors};
 
@@ -51,17 +65,17 @@ export function initReviews(root) {
         }
 
         const review = createReview(value);
-        commit(addReview(reviews, review));
+        if (!await commit((current) => addReview(current, review))) return;
         view.resetForm();
         view.showStatus(matchesFilter(review, filter)
             ? 'Thank you! Your review was added.'
             : 'Thank you! Your review was added but is hidden by the current filters. Reset them to see it.');
     }
 
-    function handleDelete(id) {
+    async function handleDelete(id) {
         const visibleIndex = view.getVisibleIndex(id);
 
-        commit(removeReview(reviews, id));
+        if (!await commit((current) => removeReview(current, id))) return;
         view.showStatus('The review was deleted.');
         view.focusReviewAt(visibleIndex);
     }
@@ -88,5 +102,8 @@ export function initReviews(root) {
     view.onFilterChange(handleFilterChange);
     view.onFilterReset(handleFilterReset);
 
-    render();
+    window.addEventListener('storage', (event) => {
+        if (event.key === STORAGE_KEY || event.key === null) load();
+    });
+    load();
 }

@@ -1,6 +1,6 @@
 import {isReview} from './model.js';
 
-const STORAGE_KEY = 'ceramic:reviews';
+export const STORAGE_KEY = 'ceramic:reviews';
 
 function pickReviewFields({id, author, text, category, rating, createdAt}) {
     return {id, author, text, category, rating, createdAt};
@@ -28,14 +28,14 @@ export function loadReviews() {
         data = JSON.parse(raw);
     } catch {
         return {
-            reviews: [],
+            reviews: [], raw,
             error: 'Saved reviews were damaged and could not be restored, so the list starts empty.',
         };
     }
 
     if (!Array.isArray(data)) {
         return {
-            reviews: [],
+            reviews: [], raw,
             error: 'Saved reviews have an unexpected format, so the list starts empty.',
         };
     }
@@ -54,20 +54,42 @@ export function loadReviews() {
 
     return {
         reviews,
+        raw: skippedCount ? raw : undefined,
         error: skippedCount > 0
             ? `${skippedCount} saved ${skippedCount === 1 ? 'review was' : 'reviews were'} damaged and skipped.`
             : null,
     };
 }
 
-export function saveReviews(reviews) {
+function commit(update) {
+    const current = loadReviews();
+    if (current.error && current.raw === undefined) {
+        return {ok: false, error: current.error};
+    }
+
+    if (current.raw !== undefined) {
+        const prefix = STORAGE_KEY + '.backup.';
+        const saved = Object.keys(window.localStorage).some((key) =>
+            key.startsWith(prefix) && window.localStorage.getItem(key) === current.raw);
+        if (!saved) {
+            window.localStorage.setItem(prefix + crypto.randomUUID(), current.raw);
+        }
+    }
+
+    const reviews = update(current.reviews);
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
+    return {ok: true, reviews};
+}
+
+export async function updateReviews(update) {
     try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
-        return {ok: true, error: null};
+        return globalThis.navigator?.locks
+            ? await navigator.locks.request(STORAGE_KEY, () => commit(update))
+            : commit(update);
     } catch {
         return {
             ok: false,
-            error: 'Changes could not be saved in this browser and will be lost after reloading the page.',
+            error: 'Changes were not saved. Check browser storage and try again.',
         };
     }
 }

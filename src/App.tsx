@@ -89,14 +89,14 @@ export function App() {
     }
   }
 
-  function saveProduct(product: ProductInput, id?: string) {
-    return id
-      ? runMutation(() => catalogApi.update(id, product), 'Изделие обновлено')
+  function saveProduct(product: ProductInput, original?: Product) {
+    return original
+      ? runMutation(() => catalogApi.update(original.id, product, original.version), 'Изделие обновлено')
       : runMutation(() => catalogApi.create(product, createRequestId.current), 'Изделие добавлено', true);
   }
 
   function deleteProduct(product: Product) {
-    return runMutation(() => catalogApi.remove(product.id), 'Изделие удалено');
+    return runMutation(() => catalogApi.remove(product.id, product.version), 'Изделие удалено');
   }
 
   const hasFilters = Boolean(search.trim() || query.search || query.category || query.availability);

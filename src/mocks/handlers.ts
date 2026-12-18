@@ -15,6 +15,16 @@ function notFound() {
   return HttpResponse.json({ message: 'Изделие не найдено.' }, { status: 404 });
 }
 
+function conflict() {
+  return HttpResponse.json({
+    message: 'Изделие изменено в другой вкладке. Скопируйте свои правки и откройте карточку заново.',
+  }, { status: 409 });
+}
+
+function sameInput(input: ProductInput, stored: ProductInput) {
+  return (Object.keys(input) as (keyof ProductInput)[]).every((field) => input[field] === stored[field]);
+}
+
 async function readProductInput(request: Request): Promise<ProductInput | null> {
   const body: unknown = await request.json().catch(() => null);
   if (!hasProductFields(body)) {
@@ -57,7 +67,7 @@ export const handlers = [
           (availability !== 'in-stock' || product.stock > 0) &&
           (availability !== 'sold-out' || product.stock === 0);
       })
-      .sort((first, second) => second.createdAt.localeCompare(first.createdAt));
+      .sort((first, second) => Date.parse(second.createdAt) - Date.parse(first.createdAt));
 
     const lastPage = Math.max(1, Math.ceil(matching.length / pageSize));
     const page = Number.isSafeInteger(requestedPage) ? Math.min(Math.max(1, requestedPage), lastPage) : 1;
@@ -95,8 +105,7 @@ export const handlers = [
         if (!products.some(({ id }) => id === original.id)) {
           return HttpResponse.json({ message: 'Изделие из этой формы уже было создано и удалено.' }, { status: 410 });
         }
-        const fields = Object.keys(input) as (keyof ProductInput)[];
-        if (!fields.every((field) => input[field] === original[field])) {
+        if (!sameInput(input, original)) {
           return HttpResponse.json({
             message: 'Предыдущая отправка этой формы уже создала изделие. Откройте его в каталоге, чтобы изменить данные.',
           }, { status: 409 });
@@ -104,7 +113,7 @@ export const handlers = [
         return HttpResponse.json(expandProduct(original));
       }
 
-      const product = { ...input, id: crypto.randomUUID(), createdAt: new Date().toISOString() };
+      const product = { ...input, version: 1, id: crypto.randomUUID(), createdAt: new Date().toISOString() };
       writeCatalog({
         products: [product, ...products],
         creations: requestId === null ? creations : { ...creations, [requestId]: product },
@@ -123,7 +132,17 @@ export const handlers = [
       const catalog = readCatalog();
       const index = catalog.products.findIndex(({ id }) => id === params.id);
       if (index === -1) return notFound();
-      const product = { ...catalog.products[index], ...input };
+      const current = catalog.products[index];
+      const version = current.version ?? 1;
+      const expected = request.headers.get('If-Match');
+      if (expected !== null && expected !== '"' + version + '"') {
+        if (version > 1 && expected === '"' + (version - 1) + '"' && sameInput(input, current)) {
+          return HttpResponse.json(expandProduct(current));
+        }
+        return conflict();
+      }
+      if (!Number.isSafeInteger(version + 1)) return conflict();
+      const product = { ...current, ...input, version: version + 1 };
       const products = [...catalog.products];
       products[index] = product;
       writeCatalog({ ...catalog, products });
@@ -131,10 +150,13 @@ export const handlers = [
     });
   }),
 
-  http.delete(`${productsPath}/:id`, ({ params }) => withCatalogLock(() => {
+  http.delete(`${productsPath}/:id`, ({ params, request }) => withCatalogLock(() => {
     const catalog = readCatalog();
+    const current = catalog.products.find(({ id }) => id === params.id);
+    if (!current) return notFound();
+    const expected = request.headers.get('If-Match');
+    if (expected !== null && expected !== '"' + (current.version ?? 1) + '"') return conflict();
     const products = catalog.products.filter(({ id }) => id !== params.id);
-    if (products.length === catalog.products.length) return notFound();
     writeCatalog({ ...catalog, products });
     return new HttpResponse(null, { status: 204 });
   })),
