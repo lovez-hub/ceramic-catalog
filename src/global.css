@@ -1,0 +1,25 @@
+:root {
+  color-scheme: light;
+  --paper: #faf8f4;
+  --surface: #fffdf9;
+  --ink: #2b2420;
+  --muted: #6c6057;
+  --line: #e6dfd4;
+  --accent: #9a4d33;
+  --serif: "Playfair Display Variable", Georgia, serif;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  min-width: 320px;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #eecab6;
+  color: var(--ink);
+}

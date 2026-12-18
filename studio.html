@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="CERAMIC is a small pottery studio creating useful objects and teaching wheel throwing.">
+    <title>CERAMIC — handmade pottery studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400&display=swap">
+    <link rel="stylesheet" href="styles/main.css">
+    <script type="module" src="scripts/main.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+    <a class="logo site-header__logo" href="#home" aria-label="CERAMIC home">
+        <img class="logo__image" src="assets/images/logo.png" alt="" width="151" height="151">
+        <strong class="logo__name">CERAMIC</strong>
+        <small class="logo__tagline">Handcrafted since 1984</small>
+    </a>
+
+    <nav class="menu site-header__nav" aria-label="Main navigation">
+        <ul class="menu__list">
+            <li class="menu__item"><a class="menu__link" href="./index.html">Catalog</a></li>
+            <li class="menu__item"><a class="menu__link" href="#about">About</a></li>
+            <li class="menu__item"><a class="menu__link" href="#journal">Journal</a></li>
+            <li class="menu__item"><a class="menu__link" href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <p class="site-header__actions">
+        <button class="icon-button" type="button" aria-label="Search">
+            <img class="icon-button__icon" src="assets/icons/search-outline.svg" alt="" width="20" height="20">
+        </button>
+        <button class="icon-button" type="button" aria-label="Open shopping bag">
+            <img class="icon-button__icon" src="assets/icons/shopping-bag.svg" alt="" width="20" height="20">
+        </button>
+    </p>
+</header>
+
+<main class="page-content" id="main-content">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+        <figure class="hero__media">
+            <img
+                    class="hero__image"
+                    src="assets/images/hero-potter.jpg"
+                    alt="Clay-covered hands shaping a vase on a spinning potter's wheel"
+                    width="808"
+                    height="1136"
+            >
+            <figcaption class="hero__caption">Our working studio is open for classes and quiet browsing.</figcaption>
+        </figure>
+
+        <div class="hero__content">
+            <h1 class="hero__title" id="hero-title">Make your own cup from the old recipe with a new heart</h1>
+            <p class="hero__text">
+                We shape everyday objects slowly, by hand. Come to the wheel for a lesson or choose
+                a finished piece made in our small studio.
+            </p>
+            <img
+                    class="hero__product"
+                    src="assets/images/hero-vase.jpg"
+                    alt="A rust-glazed stoneware vase on a woven mat"
+                    width="918"
+                    height="1280"
+            >
+            <p class="hero__action"><a class="button" href="#workshop"><strong class="button__label">Book a workshop</strong></a></p>
+        </div>
+    </section>
+
+    <div class="page-content__sections">
+        <hr class="divider">
+
+        <section class="section" id="about" aria-labelledby="about-title">
+            <h2 class="section__title" id="about-title">Create or buy</h2>
+
+            <div class="offers">
+                <article class="offer offer--create">
+                    <h3 class="offer__title">Create with us</h3>
+                    <figure class="offer__media">
+                        <img
+                                class="offer__image"
+                                src="assets/images/workshop-wheel.jpg"
+                                alt="Hands centering a lump of clay on a turning pottery wheel"
+                                width="1280"
+                                height="485"
+                                loading="lazy"
+                        >
+                        <figcaption class="caption">Beginner-friendly classes take place every weekend.</figcaption>
+                    </figure>
+                    <p class="offer__text">
+                        Learn centering, pulling and trimming in a calm two-hour session. No previous
+                        experience is required; <em>curiosity is enough</em>.
+                    </p>
+                    <p class="offer__action"><a class="offer__link" href="#workshop">See the workshop plan</a></p>
+                </article>
+
+                <article class="offer offer--buy">
+                    <h3 class="offer__title">Choose a finished piece</h3>
+                    <figure class="offer__media">
+                        <img
+                                class="offer__image"
+                                src="assets/images/store.jpg"
+                                alt="Hand-painted blue and white bowls and vases on a shelf"
+                                width="1280"
+                                height="719"
+                                loading="lazy"
+                        >
+                        <figcaption class="caption">Small batches mean that no two pieces are exactly alike.</figcaption>
+                    </figure>
+                    <p class="offer__text">
+                        Our cups, bowls and vases are made from local stoneware and fired twice for
+                        strength. Each piece is signed by its maker.
+                    </p>
+                    <p class="offer__action"><a class="offer__link" href="./index.html">Browse the current collection</a></p>
+                </article>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="section works" id="works" aria-labelledby="works-title">
+            <h2 class="section__title" id="works-title">Check out our works</h2>
+
+            <section class="slider works__slider" aria-roledescription="carousel"
+                     aria-label="Our works" data-slider>
+                <button class="slider__button slider__button--prev" type="button" aria-label="Previous works"
+                        data-slider-prev>
+                    <svg class="slider__arrow" width="13" height="18" viewBox="0 0 13 18" aria-hidden="true">
+                        <path d="M11 1.5 3 9l8 7.5" fill="none" stroke="currentColor" stroke-width="3"/>
+                    </svg>
+                </button>
+
+                <div class="slider__viewport" aria-live="polite">
+                    <figure class="slider__slide" data-slider-slide>
+                        <img class="slider__image" src="assets/images/tea-ceremony.jpg"
+                             alt="A small clay teapot and three cups on a stone tray beside driftwood"
+                             width="1280" height="853">
+                    </figure>
+                    <figure class="slider__slide" data-slider-slide>
+                        <img class="slider__image" src="assets/images/tea-set-clay.jpg"
+                             alt="A brown clay teapot and cups on a dark wooden table"
+                             width="1280" height="853">
+                    </figure>
+                    <figure class="slider__slide" data-slider-slide>
+                        <img class="slider__image" src="assets/images/tea-set-turquoise.jpg"
+                             alt="A speckled turquoise teapot with two cups and a cut lime on a dark table"
+                             width="1280" height="796">
+                    </figure>
+                    <figure class="slider__slide" data-slider-slide>
+                        <img class="slider__image" src="assets/images/hero-vase.jpg"
+                             alt="A rust-glazed stoneware vase on a woven mat"
+                             width="918" height="1280">
+                    </figure>
+                    <figure class="slider__slide" data-slider-slide>
+                        <img class="slider__image" src="assets/images/store.jpg"
+                             alt="Hand-painted blue and white bowls and vases on a shelf"
+                             width="1280" height="719">
+                    </figure>
+                    <figure class="slider__slide" data-slider-slide>
+                        <img class="slider__image" src="assets/images/studio-crafts.jpg"
+                             alt="A potter trimming a tall clay cylinder at the wheel in a busy studio"
+                             width="1280" height="880">
+                    </figure>
+                </div>
+
+                <button class="slider__button slider__button--next" type="button" aria-label="Next works"
+                        data-slider-next>
+                    <svg class="slider__arrow" width="13" height="18" viewBox="0 0 13 18" aria-hidden="true">
+                        <path d="M2 1.5 10 9l-8 7.5" fill="none" stroke="currentColor" stroke-width="3"/>
+                    </svg>
+                </button>
+
+                <div class="slider__dots" data-slider-dots></div>
+            </section>
+        </section>
+
+        <hr class="divider">
+
+        <section class="section collection" id="collection" aria-labelledby="collection-title">
+            <h2 class="section__title" id="collection-title">The current collection</h2>
+            <p class="section__lead">
+                Every object is <strong>food-safe</strong>, made in a limited batch and designed for
+                daily use.
+            </p>
+
+            <div class="product-list">
+                <article class="product-card">
+                    <h3 class="product-card__title">Quiet morning bowl</h3>
+                    <figure class="product-card__media">
+                        <img
+                                class="product-card__image"
+                                src="assets/images/tea-set-turquoise.jpg"
+                                alt="A speckled turquoise teapot with two cups and a cut lime on a dark table"
+                                width="1280"
+                                height="796"
+                                loading="lazy"
+                        >
+                        <figcaption class="caption product-card__caption">Wheel-thrown stoneware, sand glaze.</figcaption>
+                    </figure>
+                    <dl class="product-card__specs">
+                        <dt class="product-card__term">Diameter</dt>
+                        <dd class="product-card__value">18 cm</dd>
+                        <dt class="product-card__term">Care</dt>
+                        <dd class="product-card__value">Dishwasher safe</dd>
+                        <dt class="product-card__term">Price</dt>
+                        <dd class="product-card__value product-card__price">
+                            <del class="product-card__price-old">$58</del>
+                            <ins class="product-card__price-new">$49 until October 15</ins>
+                        </dd>
+                    </dl>
+                </article>
+
+                <article class="product-card">
+                    <h3 class="product-card__title">Sunday table set</h3>
+                    <figure class="product-card__media">
+                        <img
+                                class="product-card__image"
+                                src="assets/images/tea-set-clay.jpg"
+                                alt="A brown clay teapot and cups on a dark wooden table"
+                                width="1280"
+                                height="853"
+                                loading="lazy"
+                        >
+                        <figcaption class="caption product-card__caption">A mix-and-match table set for four people.</figcaption>
+                    </figure>
+                    <dl class="product-card__specs">
+                        <dt class="product-card__term">Pieces</dt>
+                        <dd class="product-card__value">12</dd>
+                        <dt class="product-card__term">Material</dt>
+                        <dd class="product-card__value">High-fired stoneware</dd>
+                        <dt class="product-card__term">Price</dt>
+                        <dd class="product-card__value product-card__price">$210</dd>
+                    </dl>
+                </article>
+
+                <article class="product-card">
+                    <h3 class="product-card__title">Studio archive</h3>
+                    <figure class="product-card__media">
+                        <img
+                                class="product-card__image"
+                                src="assets/images/tea-ceremony.jpg"
+                                alt="A small clay teapot and three cups on a stone tray beside driftwood"
+                                width="1280"
+                                height="853"
+                                loading="lazy"
+                        >
+                        <figcaption class="caption product-card__caption">Shapes collected from four decades of studio work.</figcaption>
+                    </figure>
+                    <p class="product-card__text">
+                        Archive pieces are not repeated. Ask us about the story and firing notes behind
+                        an object that catches your eye.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="section workshop" id="workshop" aria-labelledby="workshop-title">
+            <h2 class="section__title" id="workshop-title">Your first workshop</h2>
+            <figure class="workshop__media">
+                <img
+                        class="workshop__image"
+                        src="assets/images/studio-crafts.jpg"
+                        alt="A potter trimming a tall clay cylinder at the wheel in a busy studio"
+                        width="1280"
+                        height="880"
+                        loading="lazy"
+                >
+                <figcaption class="caption">An instructor finishes a piece before its second firing.</figcaption>
+            </figure>
+
+            <div class="workshop__content">
+                <p class="workshop__text">The class moves through four clear stages:</p>
+                <ol class="steps">
+                    <li class="steps__item">Meet the clay and prepare it for the wheel.</li>
+                    <li class="steps__item">Center the clay and open the first form.</li>
+                    <li class="steps__item">Shape a cup or a small bowl.</li>
+                    <li class="steps__item">Choose a glaze; we trim and fire the piece for you.</li>
+                </ol>
+
+                <p class="workshop__text">
+                    Your finished object will be ready within
+                    <time datetime="P21D">three weeks</time>.
+                    The workshop price includes clay, two firings, glaze and tea.
+                </p>
+
+                <aside class="note" aria-labelledby="bring-title">
+                    <h3 class="note__title" id="bring-title">What to bring</h3>
+                    <ul class="note__list">
+                        <li class="note__item">Comfortable clothes that may get dusty</li>
+                        <li class="note__item">Short fingernails for easier wheel work</li>
+                        <li class="note__item">A box for collecting the finished piece later</li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="section journal" id="journal" aria-labelledby="journal-title">
+            <h2 class="section__title" id="journal-title">Studio notes</h2>
+
+            <article class="post" id="studio-note">
+                <header class="post__header">
+                    <h3 class="post__title">Why useful things deserve time</h3>
+                    <p class="post__date">Published
+                        <time datetime="2026-09-23">September 23, 2026</time>
+                    </p>
+                </header>
+                <img
+                        class="post__image"
+                        src="assets/images/tea-set-turquoise.jpg"
+                        alt="A speckled turquoise teapot with two cups on a dark table"
+                        width="1280"
+                        height="796"
+                        loading="lazy"
+                >
+                <p class="post__text">
+                    A handmade cup records a sequence of decisions: the pressure of a thumb, the
+                    speed of the wheel and the patience to wait between firings. Small variations are
+                    not defects; they are evidence of the process.
+                </p>
+                <blockquote class="post__quote" cite="#studio-note">
+                    <p>“A useful cup can also be a small daily ritual.”</p>
+                </blockquote>
+                <p class="post__author"><cite>Elena Moore, studio founder</cite></p>
+            </article>
+
+            <details class="faq">
+                <summary class="faq__question">How should handmade ceramics be cared for?</summary>
+                <p class="faq__answer">
+                    Warm water and mild soap are best. Avoid moving a piece directly from a freezer
+                    to a hot oven because sudden temperature changes can damage any ceramic object.
+                </p>
+            </details>
+        </section>
+
+        <hr class="divider">
+
+        <section class="section reviews" id="reviews" aria-labelledby="reviews-title" data-reviews>
+            <h2 class="section__title" id="reviews-title">Guest book</h2>
+            <p class="section__lead">
+                Took a class or brought a cup home? Tell other guests how it went.
+            </p>
+
+            <div class="reviews__compose">
+                <h3 class="reviews__subtitle" id="review-form-title">Leave a review</h3>
+                <form class="review-form" aria-labelledby="review-form-title" novalidate data-reviews-form>
+                    <p class="review-form__field">
+                        <label class="review-form__label" for="review-author">Your name</label>
+                        <input class="review-form__control" id="review-author" name="author" type="text"
+                               autocomplete="name" required maxlength="40" pattern=".*\S.*"
+                               aria-describedby="review-author-error">
+                        <span class="review-form__error" id="review-author-error" data-error-for="author"></span>
+                    </p>
+                    <p class="review-form__field">
+                        <label class="review-form__label" for="review-category">What are you reviewing?</label>
+                        <select class="review-form__control review-form__control--select" id="review-category"
+                                name="category" required aria-describedby="review-category-error">
+                            <option value="">Choose one</option>
+                            <option value="workshop">A workshop</option>
+                            <option value="purchase">A purchase</option>
+                            <option value="visit">A studio visit</option>
+                        </select>
+                        <span class="review-form__error" id="review-category-error" data-error-for="category"></span>
+                    </p>
+                    <p class="review-form__field">
+                        <label class="review-form__label" for="review-rating">Rating</label>
+                        <select class="review-form__control review-form__control--select" id="review-rating"
+                                name="rating" required aria-describedby="review-rating-error">
+                            <option value="">Choose a rating</option>
+                            <option value="5">5 — Wonderful</option>
+                            <option value="4">4 — Good</option>
+                            <option value="3">3 — Okay</option>
+                            <option value="2">2 — Poor</option>
+                            <option value="1">1 — Bad</option>
+                        </select>
+                        <span class="review-form__error" id="review-rating-error" data-error-for="rating"></span>
+                    </p>
+                    <p class="review-form__field">
+                        <label class="review-form__label" for="review-text">Your review</label>
+                        <textarea class="review-form__control review-form__control--multiline" id="review-text"
+                                  name="text" rows="5" cols="40" required minlength="10" maxlength="500"
+                                  aria-describedby="review-text-hint review-text-error"></textarea>
+                        <span class="review-form__hint" id="review-text-hint">From 10 to 500 characters.</span>
+                        <span class="review-form__error" id="review-text-error" data-error-for="text"></span>
+                    </p>
+                    <button class="button review-form__submit" type="submit">Add review</button>
+                </form>
+            </div>
+
+            <div class="reviews__board">
+                <h3 class="reviews__subtitle" id="review-list-title">What guests say</h3>
+
+                <form class="review-filter" role="search" aria-label="Filter reviews" data-reviews-filter>
+                    <p class="review-filter__field">
+                        <label class="review-form__label" for="review-search">Search by name or text</label>
+                        <input class="review-form__control" id="review-search" name="query" type="search"
+                               maxlength="100" autocomplete="off">
+                    </p>
+                    <p class="review-filter__field">
+                        <label class="review-form__label" for="review-min-rating">Minimum rating</label>
+                        <select class="review-form__control review-form__control--select" id="review-min-rating"
+                                name="minRating">
+                            <option value="0">Any rating</option>
+                            <option value="5">5 stars only</option>
+                            <option value="4">4 stars and up</option>
+                            <option value="3">3 stars and up</option>
+                            <option value="2">2 stars and up</option>
+                        </select>
+                    </p>
+                    <button class="button review-filter__reset" type="reset">Reset filters</button>
+                </form>
+
+                <p class="reviews__alert" role="alert" hidden data-reviews-alert></p>
+                <p class="reviews__status" role="status" data-reviews-status></p>
+                <p class="reviews__count" data-reviews-count></p>
+                <p class="reviews__empty" tabindex="-1" hidden data-reviews-empty></p>
+                <ul class="review-list" aria-labelledby="review-list-title" data-reviews-list></ul>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="section contact" id="contact" aria-labelledby="contact-title">
+            <h2 class="section__title" id="contact-title">Visit the studio</h2>
+            <p class="section__lead">
+                Tell us whether you want to join a class, select a gift or simply see how a kiln works.
+            </p>
+
+            <img
+                    class="contact__image"
+                    src="assets/images/tea-set-turquoise.jpg"
+                    alt="Handmade tea cups and a turquoise teapot ready for a visit"
+                    width="1280"
+                    height="796"
+                    loading="lazy"
+            >
+
+            <form class="contact-form contact__form" action="#contact" method="get">
+                <p class="contact-form__field">
+                    <label class="contact-form__label" for="visitor-name">Your name</label>
+                    <input class="contact-form__control" id="visitor-name" name="name" type="text"
+                           autocomplete="name" required>
+                </p>
+                <p class="contact-form__field">
+                    <label class="contact-form__label" for="visitor-email">Email</label>
+                    <input class="contact-form__control" id="visitor-email" name="email" type="email"
+                           autocomplete="email" required>
+                </p>
+                <p class="contact-form__field contact-form__field--reason">
+                    <label class="contact-form__label" for="visit-reason">What are you interested in?</label>
+                    <select class="contact-form__control contact-form__control--select" id="visit-reason" name="reason">
+                        <option value="workshop">A pottery workshop</option>
+                        <option value="collection">The current collection</option>
+                        <option value="studio">A studio visit</option>
+                    </select>
+                </p>
+                <p class="contact-form__field contact-form__field--message">
+                    <label class="contact-form__label" for="visitor-message">Message</label>
+                    <textarea class="contact-form__control contact-form__control--multiline" id="visitor-message"
+                              name="message" rows="5" cols="40"></textarea>
+                </p>
+                <p class="contact-form__field contact-form__field--consent">
+                    <input class="contact-form__checkbox" id="visitor-consent" name="consent" type="checkbox"
+                           required>
+                    <label class="contact-form__label" for="visitor-consent">I agree with the terms</label>
+                </p>
+                <button class="button contact-form__submit" type="submit">Send request</button>
+            </form>
+        </section>
+
+        <hr class="divider">
+
+        <section class="section find-us" id="find-us" aria-labelledby="find-us-title">
+            <h2 class="section__title" id="find-us-title">Find us</h2>
+            <figure class="find-us__map">
+                <img
+                        class="find-us__image"
+                        src="assets/images/map.jpg"
+                        alt="Street map of the neighbourhood with the studio marked by a red pin"
+                        width="801"
+                        height="604"
+                        loading="lazy"
+                >
+            </figure>
+        </section>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <nav class="menu menu--footer site-footer__nav" aria-label="Footer navigation">
+        <ul class="menu__list">
+            <li class="menu__item"><a class="menu__link" href="#home">Home</a></li>
+            <li class="menu__item"><a class="menu__link" href="./index.html">Catalog</a></li>
+            <li class="menu__item"><a class="menu__link" href="#workshop">Workshops</a></li>
+            <li class="menu__item"><a class="menu__link" href="#works">Our works</a></li>
+            <li class="menu__item"><a class="menu__link" href="#reviews">Reviews</a></li>
+            <li class="menu__item"><a class="menu__link" href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <address class="site-footer__address">
+        CERAMIC Studio<br>
+        28 Kiln Lane, Brighton<br>
+        <a class="site-footer__link" href="mailto:hello@ceramic.example">hello@ceramic.example</a><br>
+        <a class="site-footer__link" href="tel:+441273555014">+44&nbsp;1273&nbsp;555&nbsp;014</a>
+    </address>
+
+    <p class="site-footer__copyright"><small>&copy; 2026 CERAMIC Studio. Made slowly and meant to last.</small></p>
+</footer>
+</body>
+</html>

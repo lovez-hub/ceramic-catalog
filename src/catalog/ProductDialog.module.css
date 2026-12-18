@@ -1,0 +1,105 @@
+.modalSurface {
+  background: var(--surface);
+}
+
+.modalTitle {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.detailImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #eee7dc;
+}
+
+.info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detailCategory {
+  margin: 0 0 3px;
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--accent);
+}
+
+.detailName {
+  font: 600 clamp(26px, 4vw, 36px)/1.12 var(--serif);
+  margin: 0 0 12px;
+}
+
+.info section {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.info section:last-child {
+  padding-bottom: 0;
+}
+
+.info h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.info section p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.specs dt {
+  color: var(--muted);
+}
+
+.specs dd {
+  margin: 0;
+}
+
+.dialogActions {
+  border-top: 1px solid var(--line);
+}
+
+.fields {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+@media (max-width: 630px) {
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .detailImage {
+    aspect-ratio: 1.5;
+  }
+}

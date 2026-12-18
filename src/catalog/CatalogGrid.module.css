@@ -1,0 +1,189 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card,
+.skeletonCard {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.card {
+  position: relative;
+  color: var(--ink);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.card:focus-within,
+.card:hover {
+  border-color: #d4b9a8;
+  box-shadow: 0 8px 26px #472e1c12;
+}
+
+.cardButton {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cardButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: 15px;
+}
+
+.media,
+.skeletonImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.55;
+  overflow: hidden;
+  background: #eee7dc;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  transition: transform 260ms ease;
+}
+
+.card:hover .image {
+  transform: scale(1.025);
+}
+
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+}
+
+.inStock,
+.soldOut {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  font-size: 12px;
+  padding-inline: 10px;
+}
+
+.inStock {
+  background: #edf1e6;
+  color: #37472e;
+}
+
+.soldOut {
+  background: #f4ece5;
+  color: #6b5142;
+}
+
+.cardBody {
+  width: 100%;
+  padding: 18px 20px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.category {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+
+.productName {
+  font: 600 clamp(22px, 2.2vw, 29px)/1.2 var(--serif);
+  overflow-wrap: anywhere;
+  margin: 0 0 10px;
+}
+
+.cardBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardArrow {
+  display: grid;
+  place-items: center;
+  background: #f3ece3;
+  border-radius: 50%;
+  color: var(--accent);
+  width: 34px;
+  height: 34px;
+}
+
+.message {
+  display: grid;
+  justify-items: center;
+  grid-template-columns: minmax(0, 390px);
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 46px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.messageIcon {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: #f2e8df;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+.message h3 {
+  margin: 0 0 6px;
+  font: 600 26px/1.2 var(--serif);
+}
+
+.message p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 880px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 540px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cardBody {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .image {
+    transition: none;
+  }
+}
